@@ -25,3 +25,24 @@ lettersArray.forEach(letter => {
     lettersContainer.append(span);
 
 });
+
+// Object Of Words + Categories
+const words = {
+    programming: ["php", "javascript", "go", "scala", "fortran", "r", "mysql", "python"],
+    movies: ["prestige", "inspection", "parasite", "interstellar", "whiplash", "memento", "coco", "up"],
+    people: ["albert einstein", "hitchcock", "alexander", "cleopatra", "mahatma gandhi"],
+    countries: ["syria", "turkey", "cyprus", "iran", "lebanon"],
+};
+
+// Get Random Proprety
+let allKeys = Object.keys(words);
+
+let randomPropNum = Math.floor(Math.random() * allKeys.length); // Random Key Index
+let randomPropName = allKeys[randomPropNum]; // Random Key
+let randomPropValue = words[randomPropName]; // Random key Value
+
+let randomValueNum = Math.floor(Math.random() * randomPropValue.length); // Random Word Index
+let randomValueWord = randomPropValue[randomValueNum]; // Random Word
+
+// Set Category In Info
+document.querySelector(".game-info .category span").textContent = randomPropName;
