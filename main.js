@@ -83,3 +83,55 @@ lettersAndSpace.forEach(letter => {
 
 });
 
+// Select Guess Spans
+let guessSpans = document.querySelectorAll(".letters-guess span");
+
+
+// ----------(( PART )) = 5
+
+// Set The Choose Status
+let theStatus = false;
+
+// Handle Clicking On Letters
+window.document.addEventListener("click", (e) => {
+
+    if (e.target.className === "letters-box") {
+
+        // Add Class To Clicked Letter
+        e.target.classList.add("clicked");
+
+        // Get Clicked letter
+        let theClickedLetter = e.target.textContent.toLowerCase();
+
+        // The Chosen Word
+        let theChosenWord = Array.from(randomValueWord.toLowerCase());
+
+        theChosenWord.forEach((wLetter, wIndex) => {
+
+            // If The Clicked Letter Equal To One Of The Chosen Word Letter
+            if (theClickedLetter === wLetter) {
+
+                // Set Status To Correct
+                theStatus = true;
+
+                // Loop On All Guess Spans
+                guessSpans.forEach((span, sIndex) => {
+
+                    if (wIndex === sIndex) {
+
+                        span.innerHTML = theClickedLetter;
+
+                    }
+
+                });
+
+            }
+
+        });
+
+        // Outside Loop
+
+    }
+
+});
+
