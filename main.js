@@ -1,3 +1,5 @@
+// ----------(( PART )) = 1
+
 // Letters
 const letters = "abcdefghijklmnopqrstuvwxyz";
 
@@ -6,6 +8,9 @@ let lettersArray = Array.from(letters);
 
 // Select Letters Container
 let lettersContainer = document.querySelector(".letters");
+
+
+// ----------(( PART )) = 2
 
 // Generate Letters
 lettersArray.forEach(letter => {
@@ -25,6 +30,9 @@ lettersArray.forEach(letter => {
     lettersContainer.append(span);
 
 });
+
+
+// ----------(( PART )) = 3
 
 // Object Of Words + Categories
 const words = {
@@ -46,3 +54,32 @@ let randomValueWord = randomPropValue[randomValueNum]; // Random Word
 
 // Set Category In Info
 document.querySelector(".game-info .category span").textContent = randomPropName;
+
+
+// ----------(( PART )) = 4
+
+// Select Letters Guess Element
+let lettersGuessContainer = document.querySelector(".letters-guess");
+
+// Convert Chosen Word To Array
+let lettersAndSpace = Array.from(randomValueWord);
+
+// Create Spans Depened On Word
+lettersAndSpace.forEach(letter => {
+    
+    // Create Empty Span
+    let emptySpan = document.createElement("span");
+
+    // If The Word Contains a Space
+    if (letter === " ") {
+        
+        // Add Class To Span
+        emptySpan.className = "has-space";
+
+    }
+
+    // Append Span To The Guess Container
+    lettersGuessContainer.append(emptySpan);
+
+});
+
