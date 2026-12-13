@@ -86,14 +86,20 @@ lettersAndSpace.forEach(letter => {
 // Select Guess Spans
 let guessSpans = document.querySelectorAll(".letters-guess span");
 
+// Set Wrong Attempts
+let wrongAttempts = 0;
+
+// Select The Draw Element
+let theDraw = document.querySelector(".hangman-draw");
+
 
 // ----------(( PART )) = 5
 
-// Set The Choose Status
-let theStatus = false;
-
 // Handle Clicking On Letters
 window.document.addEventListener("click", (e) => {
+
+    // Set The Choose Status
+    let theStatus = false;
 
     if (e.target.className === "letters-box") {
 
@@ -130,6 +136,17 @@ window.document.addEventListener("click", (e) => {
         });
 
         // Outside Loop
+
+        // If Letter Is Wrong
+        if (theStatus !== true) {
+
+            // Increase The Wrong Attempts
+            wrongAttempts++;
+
+            // Add Class Wrong On The Draw Element
+            theDraw.classList.add(`wrong-${wrongAttempts}`);
+
+        }
 
     }
 
