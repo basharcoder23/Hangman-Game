@@ -101,7 +101,7 @@ window.document.addEventListener("click", (e) => {
     // Set The Choose Status
     let theStatus = false;
 
-    if (e.target.className === "letters-box") {
+    if (e.target.classList.contains("letters-box")) {
 
         // Add Class To Clicked Letter
         e.target.classList.add("clicked");
@@ -146,9 +146,77 @@ window.document.addEventListener("click", (e) => {
             // Add Class Wrong On The Draw Element
             theDraw.classList.add(`wrong-${wrongAttempts}`);
 
+            // Play Fail Sound
+            document.getElementById("fail-sound").currentTime = 0;
+            document.getElementById("fail-sound").play();
+
+            if (wrongAttempts === 8) {
+
+                setTimeout(endGame, 1500);
+
+                lettersContainer.classList.add("finished");
+
+            }
+
+        } else {
+
+            // Play Success Sound
+            document.getElementById("success-sound").currentTime = 0;
+            document.getElementById("success-sound").play();
+
         }
 
     }
 
 });
+
+// ----------(( PART )) = 6
+
+// End Game Function
+function endGame() {
+
+    // Create Popup Div
+    let div = document.createElement("div");
+
+    // Create Popup Span
+    let span = document.createElement("span");
+
+    // Append Text To Span
+    span.textContent = `'${randomValueWord}'`;
+
+    // Create Text 
+    let divtext = document.createTextNode(`Game Over, The Word Is `);
+
+    // Append Text To Div
+    div.append(divtext);
+
+    // Append Span To Div
+    div.append(span);
+
+    // Add Class On Div
+    div.classList.add("popup");
+
+
+    // Add Reload Button
+    let btn = document.createElement("button");
+
+    // Add Class To Button
+    btn.className = "reload-btn";
+
+    // Button Inner Text
+    btn.textContent = "Reload";
+
+    div.append(btn);
+
+    // Append Popup To Body 
+    document.querySelector(".container").append(div);
+
+
+    btn.addEventListener("click", () => {
+
+        window.location.reload();
+
+    });
+
+};
 
