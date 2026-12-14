@@ -155,7 +155,15 @@ window.document.addEventListener("click", (e) => {
 
             if (wrongAttempts === 8) {
 
-                setTimeout(endGame, 1500);
+                setTimeout(() => {
+
+                    endGame();
+
+                    // Play Loss Sound
+                    document.getElementById("lose-sound").currentTime = 0;
+                    document.getElementById("lose-sound").play();
+
+                }, 1500);
 
                 lettersContainer.classList.add("finished");
 
@@ -258,6 +266,10 @@ function winGame(textValue) {
         createPopup(textValue);
 
         lettersContainer.classList.add("finished");
+
+        // Play Won Sound
+        document.getElementById("win-sound").currentTime = 0;
+        document.getElementById("win-sound").play();
 
     } 
 
