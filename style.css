@@ -51,6 +51,8 @@ hr {
     background-color: #f8f8f8;
     padding: 20px;
     height: 324px;
+
+    position: relative;
 }
 
 .hangman-draw .the-draw {
@@ -348,3 +350,126 @@ hr {
     font-size: 18px;
 }
 
+
+
+
+
+
+/* Standing Man */
+
+.hangman-draw .standing-man {
+    position: absolute;
+    width: 260px;
+    height: 280px;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Head */
+.hangman-draw .standing-man .head {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 4px solid #222;
+    position: absolute;
+    left: 105px;
+    top: 5px;
+}
+
+/* Eyes */
+.hangman-draw .standing-man .head::before,
+.hangman-draw .standing-man .head::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #222;
+    position: absolute;
+    top: 12px;
+}
+
+.hangman-draw .standing-man .head::before {
+    left: 10px;
+}
+
+.hangman-draw .standing-man .head::after {
+    right: 10px;
+}
+
+/* Mouth */
+.hangman-draw .standing-man .head span::after {
+    content: "";
+    width: 14px;
+    height: 7px;
+    border-bottom: 5px solid #222;
+    border-radius: 50%;
+    position: absolute;
+    left: 14px;
+    top: 24px;
+}
+
+/* Body */
+.hangman-draw .standing-man .body {
+    width: 4px;
+    height: 110px;
+    position: absolute;
+    left: 128px;
+    top: 55px;
+    background-color: #222;
+}
+
+/* Hands */
+.hangman-draw .standing-man .hands {
+    position: absolute;
+}
+
+.hangman-draw .standing-man .hands::before,
+.hangman-draw .standing-man .hands::after {
+    content: "";
+    width: 50px;
+    position: absolute;
+    height: 4px;
+    background-color: #222;
+    top: 90px;
+}
+
+.hangman-draw .standing-man .hands::before {
+    transform: rotate(-30deg);
+    left: 85px;
+}
+
+.hangman-draw .standing-man .hands::after {
+    transform: rotate(30deg);
+    left: 125px;
+}
+
+/* Legs */
+.hangman-draw .standing-man .legs {
+    position: absolute;
+}
+
+.hangman-draw .standing-man .legs::before,
+.hangman-draw .standing-man .legs::after {
+    content: "";
+    width: 65px;
+    position: absolute;
+    height: 4px;
+    background-color: #222;
+    top: 177px;
+}
+
+.hangman-draw .standing-man .legs::before {
+    transform: rotate(-30deg);
+    left: 69px;
+}
+
+.hangman-draw .standing-man .legs::after {
+    transform: rotate(30deg);
+    left: 125px;
+}
+
+
+.standing-man.hidden {
+    display: none;
+}

@@ -150,6 +150,9 @@ window.document.addEventListener("click", (e) => {
             document.getElementById("fail-sound").currentTime = 0;
             document.getElementById("fail-sound").play();
 
+            // Add Class To Remove Standing Man
+            document.querySelector(".standing-man").classList.add("hidden");
+
             if (wrongAttempts === 8) {
 
                 setTimeout(endGame, 1500);
