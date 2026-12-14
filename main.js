@@ -167,6 +167,8 @@ window.document.addEventListener("click", (e) => {
             document.getElementById("success-sound").currentTime = 0;
             document.getElementById("success-sound").play();
 
+            winGame("Congratulations! You Won!");
+
         }
 
     }
@@ -175,8 +177,8 @@ window.document.addEventListener("click", (e) => {
 
 // ----------(( PART )) = 6
 
-// End Game Function
-function endGame() {
+// Create Popup Function
+function createPopup(value) {
 
     // Create Popup Div
     let div = document.createElement("div");
@@ -188,17 +190,20 @@ function endGame() {
     span.textContent = `'${randomValueWord}'`;
 
     // Create Text 
-    let divtext = document.createTextNode(`Game Over, The Word Is `);
+    let divtext = value === "Game Over" ? 
+        document.createTextNode(`${value}, The Word Is `) 
+        : 
+        document.createTextNode(`${value}`)
+    ;
 
     // Append Text To Div
     div.append(divtext);
 
     // Append Span To Div
-    div.append(span);
+    value === "Game Over" ? div.append(span) : "";
 
     // Add Class On Div
     div.classList.add("popup");
-
 
     // Add Reload Button
     let btn = document.createElement("button");
@@ -222,4 +227,41 @@ function endGame() {
     });
 
 };
+
+// End Game Function
+function endGame(textValue = "Game Over") {
+
+    createPopup(textValue);
+
+};
+
+
+// ----------(( PART )) = 7
+
+// Won Game Function
+function winGame(textValue) {
+
+    let guessSpansArray = Array.from(guessSpans);
+
+    let allLetterGuessed = guessSpansArray.every(
+
+        span => span.textContent !== "" 
+        
+        || 
+        
+        span.classList.contains("has-space"))
+
+    ;
+
+    if (allLetterGuessed) {
+
+        createPopup(textValue);
+
+        lettersContainer.classList.add("finished");
+
+    } 
+
+};
+
+
 
