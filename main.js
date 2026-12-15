@@ -276,4 +276,25 @@ function winGame(textValue) {
 };
 
 
+// ----------(( PART )) = 8
 
+document.addEventListener("keydown", (e) => {
+
+    if (lettersContainer.classList.contains("finished")) return;
+
+    let clickedLitter = Array.from(document.querySelectorAll(".letters-box"))
+
+        .find(
+
+            span => span.textContent === e.key.toLowerCase()
+
+            &&
+
+            !span.classList.contains("clicked")
+        )
+
+    ;
+
+    if (clickedLitter) clickedLitter.click();
+
+});

@@ -540,7 +540,7 @@ hr {
     }
 
     .row {
-        flex-direction: column;
+        /* flex-direction: column; */
         max-height: none;
     }
 
@@ -581,3 +581,5 @@ hr {
     }
 
 }
+
+
